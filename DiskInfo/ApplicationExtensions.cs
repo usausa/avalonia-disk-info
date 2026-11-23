@@ -1,12 +1,13 @@
 namespace DiskInfo;
 
+using BunnyTail.DependencyInjection;
+
 using DiskInfo.Services;
 
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
 using Smart.Avalonia;
-using Smart.Resolver;
 
 public static class ApplicationExtensions
 {
@@ -14,46 +15,40 @@ public static class ApplicationExtensions
     // Components
     //--------------------------------------------------------------------------------
 
-    public static HostApplicationBuilder ConfigureComponents(this HostApplicationBuilder builder)
+    public static HostApplicationBuilder ConfigureContainer(this HostApplicationBuilder builder)
     {
-        builder.Services.AddAvaloniaServices();
-        builder.Services.AddSingleton<IDiskInfoProvider>(static serviceProvider => CreateDiskInfoProvider(serviceProvider));
-        builder.Services.AddSingleton<MainWindowViewModel>();
-
-        builder.ConfigureContainer(new SmartServiceProviderFactory(), ConfigureContainer);
+        builder.ConfigureContainer(new GeneratedServiceProviderFactory(static options => options.TrackTransientDisposables = false));
 
         return builder;
     }
 
-    private static void ConfigureContainer(ResolverConfig config)
+    public static HostApplicationBuilder ConfigureComponents(this HostApplicationBuilder builder)
     {
-        config
-            .UseAutoBinding()
-            .UseArrayBinding()
-            .UseAssignableBinding();
+        builder.Services.AddAvaloniaServices();
+        builder.Services.AddSingleton<IReactiveMessenger>(ReactiveMessenger.Default);
+        builder.Services.AddSingleton<IDiskInfoProvider>(static serviceProvider => CreateDiskInfoProvider(serviceProvider));
+        builder.Services.AddSingleton<MainWindowViewModel>();
+        builder.Services.AddSingleton<MainWindow>();
 
-        // Messenger
-        config.BindSingleton<IReactiveMessenger>(ReactiveMessenger.Default);
-
-        // Window
-        config.BindSingleton<MainWindow>();
+        return builder;
     }
 
     private static IDiskInfoProvider CreateDiskInfoProvider(IServiceProvider serviceProvider)
     {
+        var activator = serviceProvider.GetRequiredService<ITypeActivator>();
         if (OperatingSystem.IsWindows())
         {
-            return ActivatorUtilities.CreateInstance<WindowsDiskInfoProvider>(serviceProvider);
+            return activator.Activate<WindowsDiskInfoProvider>();
         }
 
         if (OperatingSystem.IsLinux())
         {
-            return ActivatorUtilities.CreateInstance<LinuxDiskInfoProvider>(serviceProvider);
+            return activator.Activate<LinuxDiskInfoProvider>();
         }
 
         if (OperatingSystem.IsMacOS())
         {
-            return ActivatorUtilities.CreateInstance<MacDiskInfoProvider>(serviceProvider);
+            return activator.Activate<MacDiskInfoProvider>();
         }
 
         throw new PlatformNotSupportedException();
