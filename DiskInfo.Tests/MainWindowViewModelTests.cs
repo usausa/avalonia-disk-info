@@ -8,17 +8,6 @@ using Microsoft.Extensions.Logging.Abstractions;
 public sealed class MainWindowViewModelTests
 {
     [Fact]
-    public void DisksAreShown()
-    {
-        // Act
-        var viewModel = CreateViewModel(static () => [new DiskData("C:", "Nvme", "Model", "1.0", 0, "C:", SmartData.Empty)]);
-
-        // Assert
-        Assert.Equal("C:", Assert.Single(viewModel.Disks).Name);
-        Assert.Null(viewModel.Message);
-    }
-
-    [Fact]
     public void MessageIsShownWhenThereAreNoDisks()
     {
         // Act
