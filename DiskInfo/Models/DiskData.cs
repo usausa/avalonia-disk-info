@@ -4,57 +4,33 @@ public sealed class DiskData
 {
     public string? Name { get; }
 
-    public string? BusType { get; }
+    public string? Type { get; }
 
     public string? Model { get; }
 
     public string? FirmwareRevision { get; }
 
-    public ulong Size { get; }
+    public double SizeGibiBytes { get; }
 
     public string? Location { get; }
 
-    public int? Health { get; }
-
-    public int? Temperature { get; }
-
-    public ulong? DataReadGigaBytes { get; }
-
-    public ulong? DataWriteGigaBytes { get; }
-
-    public ulong PowerCycles { get; }
-
-    public ulong PowerOnHours { get; }
-
-    public IReadOnlyList<SmartValueData> SmartValues { get; }
+    public SmartData Smart { get; }
 
     public DiskData(
         string? name,
-        string? busType,
+        string? type,
         string? model,
         string? firmwareRevision,
         ulong size,
         string? location,
-        int? health,
-        int? temperature,
-        ulong? dataReadGigaBytes,
-        ulong? dataWriteGigaBytes,
-        ulong powerCycles,
-        ulong powerOnHours,
-        IReadOnlyList<SmartValueData> smartValues)
+        SmartData smart)
     {
         Name = name;
-        BusType = busType;
+        Type = type;
         Model = model;
         FirmwareRevision = firmwareRevision;
-        Size = size;
+        SizeGibiBytes = size / 1024d / 1024 / 1024;
         Location = location;
-        Health = health;
-        Temperature = temperature;
-        DataReadGigaBytes = dataReadGigaBytes;
-        DataWriteGigaBytes = dataWriteGigaBytes;
-        PowerCycles = powerCycles;
-        PowerOnHours = powerOnHours;
-        SmartValues = smartValues;
+        Smart = smart;
     }
 }

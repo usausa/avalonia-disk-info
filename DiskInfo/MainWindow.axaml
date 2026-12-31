@@ -21,7 +21,7 @@
                 <DataTemplate x:DataType="model:DiskData">
                     <Grid RowDefinitions="Auto,Auto">
                         <TextBlock HorizontalAlignment="Center"
-                                   Text="{Binding Temperature, TargetNullValue='-', StringFormat={}{0} ℃}"
+                                   Text="{Binding Smart.Temperature, TargetNullValue='-', StringFormat={}{0} ℃}"
                                    FontSize="14" />
                         <TextBlock Grid.Row="1"
                                    HorizontalAlignment="Center"
@@ -48,11 +48,11 @@
                             <TextBlock Grid.Row="0" Grid.Column="0"
                                        Text="Health" />
                             <TextBlock Grid.Row="1" Grid.Column="0"
-                                       Text="{Binding Health, TargetNullValue='-', StringFormat={}{0} %}" />
+                                       Text="{Binding Smart.Health, TargetNullValue='-', StringFormat={}{0} %}" />
                             <TextBlock Grid.Row="2" Grid.Column="0"
                                        Text="Temperature" />
                             <TextBlock Grid.Row="3" Grid.Column="0"
-                                       Text="{Binding Temperature, TargetNullValue='-', StringFormat={}{0} ℃}" />
+                                       Text="{Binding Smart.Temperature, TargetNullValue='-', StringFormat={}{0} ℃}" />
 
                             <TextBlock Grid.Row="0" Grid.Column="2"
                                        Text="Firmware" />
@@ -60,10 +60,10 @@
                                        TextWrapping="Wrap"
                                        Text="{Binding FirmwareRevision, TargetNullValue='-'}" />
                             <TextBlock Grid.Row="1" Grid.Column="2"
-                                       Text="BusType" />
+                                       Text="Type" />
                             <TextBlock Grid.Row="1" Grid.Column="3"
                                        TextWrapping="Wrap"
-                                       Text="{Binding BusType, TargetNullValue='-'}" />
+                                       Text="{Binding Type, TargetNullValue='-'}" />
                             <TextBlock Grid.Row="2" Grid.Column="2"
                                        Text="Location" />
                             <TextBlock Grid.Row="2" Grid.Column="3"
@@ -72,28 +72,28 @@
                             <TextBlock Grid.Row="3" Grid.Column="2"
                                        Text="Size" />
                             <TextBlock Grid.Row="3" Grid.Column="3"
-                                       Text="{Binding Size}" />
+                                       Text="{Binding SizeGibiBytes, StringFormat={}{0:N1} GiB}" />
 
                             <TextBlock Grid.Row="0" Grid.Column="5"
                                        Text="DataRead" />
                             <TextBlock Grid.Row="0" Grid.Column="6"
-                                       Text="{Binding DataReadGigaBytes, TargetNullValue='-', StringFormat={}{0} GB}" />
+                                       Text="{Binding Smart.DataReadGibiBytes, TargetNullValue='-', StringFormat={}{0} GiB}" />
                             <TextBlock Grid.Row="1" Grid.Column="5"
                                        Text="DataWrite" />
                             <TextBlock Grid.Row="1" Grid.Column="6"
-                                       Text="{Binding DataWriteGigaBytes, TargetNullValue='-', StringFormat={}{0} GB}" />
+                                       Text="{Binding Smart.DataWriteGibiBytes, TargetNullValue='-', StringFormat={}{0} GiB}" />
                             <TextBlock Grid.Row="2" Grid.Column="5"
                                        Text="PowerCycles" />
                             <TextBlock Grid.Row="2" Grid.Column="6"
-                                       Text="{Binding PowerCycles}" />
+                                       Text="{Binding Smart.PowerCycles, TargetNullValue='-'}" />
                             <TextBlock Grid.Row="3" Grid.Column="5"
                                        Text="PowerOnHours" />
                             <TextBlock Grid.Row="3" Grid.Column="6"
-                                       Text="{Binding PowerOnHours}" />
+                                       Text="{Binding Smart.PowerOnHours, TargetNullValue='-'}" />
                         </Grid>
 
                         <DataGrid Grid.Row="2"
-                                  ItemsSource="{Binding SmartValues}"
+                                  ItemsSource="{Binding Smart.Values}"
                                   BorderBrush="{DynamicResource GrayLighten2}"
                                   BorderThickness="1"
                                   AutoGenerateColumns="False"
@@ -115,9 +115,21 @@
                                                     Header="RawValue" />
                             </DataGrid.Columns>
                         </DataGrid>
+
+                        <TextBlock Grid.Row="2"
+                                   Margin="16"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   TextWrapping="Wrap"
+                                   IsVisible="{Binding !Smart.IsAvailable}"
+                                   Text="S.M.A.R.T. is not available. Administrator or root privileges are required." />
                     </Grid>
                 </DataTemplate>
             </TabControl.ContentTemplate>
         </TabControl>
+
+        <TextBlock Margin="16"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                   TextWrapping="Wrap"
+                   Text="{Binding Message}" />
     </Grid>
 </Window>

@@ -12,5 +12,8 @@
     <File Path="README.md" />
     <File Path="DiskInfo.sln.DotSettings" />
   </Folder>
+  <Folder Name="/Test/">
+    <Project Path="DiskInfo.Tests/DiskInfo.Tests.csproj" />
+  </Folder>
   <Project Path="DiskInfo/DiskInfo.csproj" DefaultStartup="true" />
 </Solution>

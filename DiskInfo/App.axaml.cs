@@ -46,7 +46,7 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             // Exit hook
-            desktop.Exit += async (_, _) => await host.ExitApplicationAsync();
+            desktop.Exit += (_, _) => host.ExitApplicationAsync().AsTask().GetAwaiter().GetResult();
 
             // Debug window
             desktop.MainWindow = host.Services.GetRequiredService<MainWindow>();
