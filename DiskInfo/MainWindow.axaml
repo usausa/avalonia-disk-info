@@ -15,7 +15,7 @@
         Title="DiskInfo"
         Icon="/Assets/avalonia-logo.ico">
 
-    <Grid Background="White">
+    <Grid>
         <TabControl ItemsSource="{Binding Disks}">
             <TabControl.ItemTemplate>
                 <DataTemplate x:DataType="model:DiskData">
